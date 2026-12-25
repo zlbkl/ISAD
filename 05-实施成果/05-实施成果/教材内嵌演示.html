@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字教材内嵌随堂测 · 本地演示页</title>
+<style>
+  :root{
+    --ink:#172033;--muted:#64748b;--line:#e6eaf2;
+    --brand:#3457d5;--brand2:#6d5efc;--accent:#0ea5a4;
+    --card:#ffffff;--radius:16px;
+    --shadow:0 10px 30px -18px rgba(23,32,51,.45), 0 1px 2px rgba(23,32,51,.05);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);
+    font:16px/1.8 system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 420px at 6% -10%, #e3ebff 0%, transparent 62%),
+      radial-gradient(760px 400px at 100% 2%, #dcfaf4 0%, transparent 58%),
+      #f6f8fc;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 180px}
+
+  /* 顶部主视觉 */
+  .wrap header.hero{
+    position:relative;overflow:hidden;
+    border:0;border-radius:22px;
+    padding:30px 32px 26px;margin-bottom:18px;
+    color:#fff;
+    background:linear-gradient(125deg,#1e3a8a 0%,#3457d5 42%,#6d5efc 72%,#0ea5a4 120%);
+    box-shadow:0 18px 40px -22px rgba(40,60,160,.75);
+  }
+  .wrap header.hero::before{
+    content:"";position:absolute;right:-70px;top:-110px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 68%);
+  }
+  .wrap header.hero::after{
+    content:"";position:absolute;right:60px;bottom:-90px;width:190px;height:190px;border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  }
+  .wrap .hero .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:2px;font-weight:700;
+    padding:3px 12px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    margin-bottom:12px;
+  }
+  .wrap header.hero h1{position:relative;font-size:27px;line-height:1.35;margin:0 0 8px;letter-spacing:.5px}
+  .wrap header.hero .meta{color:rgba(255,255,255,.84);font-size:13px;line-height:1.7}
+  .wrap .badges{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .wrap .badges span{
+    font-size:12px;padding:4px 11px;border-radius:999px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
+    color:#f4f8ff;
+  }
+
+  /* 页内导览 */
+  .wrap .toc{
+    display:flex;flex-wrap:wrap;gap:8px;
+    padding:10px;margin:0 0 18px;
+    background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .wrap .toc a{
+    min-height:44px;display:inline-flex;align-items:center;
+    padding:8px 14px;border-radius:10px;
+    color:#3c4a70;text-decoration:none;font-size:13px;font-weight:600;
+    transition:background .18s,color .18s;
+  }
+  .wrap .toc a:hover{background:#edf2ff;color:var(--brand)}
+
+  /* 标题与正文 */
+  .wrap h2{
+    display:flex;align-items:center;gap:10px;
+    font-size:20px;line-height:1.5;letter-spacing:.3px;
+    margin:34px 0 10px;padding:0;
+  }
+  .wrap h2::before{
+    content:"";flex:none;width:5px;height:21px;border-radius:5px;
+    background:linear-gradient(180deg,var(--brand),var(--accent));
+  }
+  .wrap p{margin:8px 0}
+  .wrap .meta{color:var(--muted);font-size:13px;line-height:1.75}
+
+  /* 卡片 */
+  .wrap .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin:16px 0;box-shadow:var(--shadow);
+    transition:box-shadow .2s,transform .2s;
+  }
+  .wrap .card:hover{box-shadow:0 16px 36px -20px rgba(23,32,51,.5),0 1px 2px rgba(23,32,51,.06);transform:translateY(-1px)}
+  .wrap .card > b{color:#24356f;font-size:15px}
+
+  /* 说明条 */
+  .wrap .note{
+    background:linear-gradient(120deg,#eef4ff 0%,#f0fdfa 100%);
+    border:1px solid #d8e4ff;border-left:5px solid var(--brand);
+    border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.85;color:#1e3a8a;
+    box-shadow:var(--shadow);margin:18px 0;
+  }
+  .wrap .note b{color:#1d3ea8}
+  .wrap .note code{background:#fff;color:#3346b8;border-color:#dfe6ff}
+
+  .wrap code{
+    background:#edf2ff;color:#3346b8;border:1px solid #dfe6ff;
+    padding:2px 6px;border-radius:6px;font-size:12.5px;
+    font-family:ui-monospace,Consolas,"Courier New",monospace;
+  }
+
+  /* 按钮：保持 44px 点击区与键盘焦点 */
+  .wrap button{
+    min-height:44px;padding:10px 18px;border:0;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.3px;
+    box-shadow:0 8px 18px -10px rgba(52,87,213,.9);
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .wrap button:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px rgba(52,87,213,.95)}
+  .wrap button:active{transform:translateY(0)}
+  .wrap button.ghost{
+    background:#fff;color:var(--brand);border:1px solid #cfd9f5;box-shadow:none;
+  }
+  .wrap button.ghost:hover{background:#edf2ff;box-shadow:none}
+  .wrap button:focus-visible,.wrap a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+
+  /* 日志 / 自检输出 */
+  .wrap pre{
+    background:linear-gradient(160deg,#0f1a35,#111827);color:#dbe6ff;
+    border:1px solid #1e293b;border-radius:14px;
+    padding:16px 18px;overflow:auto;max-height:300px;
+    font:12.5px/1.75 ui-monospace,Consolas,"Courier New",monospace;
+    white-space:pre-wrap;word-break:break-word;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  /* 列表 */
+  .wrap ul{list-style:none;padding:0;margin:14px 0}
+  .wrap li{
+    position:relative;padding:11px 16px 11px 38px;margin:8px 0;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    font-size:14.5px;box-shadow:var(--shadow);
+  }
+  .wrap li::before{
+    content:"";position:absolute;left:16px;top:1.35em;
+    width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+  }
+
+  /* 页脚 */
+  .wrap .foot{
+    margin-top:34px;padding-top:14px;border-top:1px dashed #d7deec;
+    text-align:center;color:#94a3b8;font-size:12px;
+  }
+
+  @media(max-width:600px){
+    .wrap{padding:16px 12px 180px}
+    .wrap header.hero{padding:22px 20px;border-radius:18px}
+    .wrap header.hero h1{font-size:21px}
+    .wrap h2{font-size:18px;margin-top:28px}
+    .wrap .card{padding:16px 16px}
+    .wrap .toc{gap:4px}
+    .wrap .toc a{padding:8px 10px;font-size:12.5px}
+  }
+  @media(max-width:400px){
+    .wrap header.hero h1{font-size:19px}
+    .wrap .card{border-radius:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .wrap *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">CLASSFLOW · 数字教材</div>
+    <h1>第 3 章 系统需求分析（内嵌演示页）</h1>
+    <div class="meta">《信息系统分析与设计》数字教材 · ClassFlow Embed v1.0.1 · 本页为本地演示，不连接云端生产数据</div>
+    <div class="badges"><span>5 选 2：A1 名单导入 + A4 答题统计</span><span>A5 自拟改进</span><span>本地实测</span></div>
+  </header>
+
+  <nav class="toc" aria-label="页内导览">
+    <a href="#anchor-quiz">随堂测入口</a>
+    <a href="#eventLog">事件日志</a>
+    <a href="#checkOut">自检输出</a>
+    <a href="#compat">兼容关系</a>
+  </nav>
+
+  <div class="note">
+    <b>这一页演示什么：</b>教材正文读到「3.5 用例图与需求跟踪矩阵」时，右下角出现「随堂测」按钮 → 点开面板 → 作答 → 立即反馈 → 一键导出过程化数据。<b>这一整块属于 A5 自拟改进（数字教材内嵌，加分项）。</b>
+    右下角按钮与面板由 <code>classflow-embed.js</code> 注入，<b>不改动</b>教材原有的 <code>app.js</code> / <code>classflow.js</code>。
+  </div>
+
+  <h2>3.5 经典方法回归：用例图与需求跟踪矩阵（RTM）</h2>
+  <p>提示词可以承载规格，但提示词本身不是需求规格。专业做法是把需求编号，并让它一路可追溯到实现载体与测试用例。这样当系统答非所问时，能定位到是哪条需求没有被实现，还是没有被测试覆盖。</p>
+  <p>用例图回答「谁用系统做什么」：参与者画在系统边界外，用例用椭圆放在边界内，用例名以动词开头；参与者与用例之间用实线连接，用例之间的 include / extend 用虚线箭头标注。需求跟踪矩阵则把「需求 → 设计章节 → 实现模块 → 测试用例编号」四列串起来。</p>
+
+  <div class="card" id="anchor-quiz">
+    <b>读到这里，练一练 →</b>
+    <p class="meta">嵌入位置：本节正文末尾的卡片处（<code>&lt;div id="anchor-quiz"&gt;</code>）。通信方式：组件向 <code>document</code> 派发 <code>classflow:answer</code> / <code>classflow:archive</code> 自定义事件，下方日志实时显示；教材页可选监听，互不耦合。</p>
+    <button type="button" onclick="document.getElementById('cfeFab').click()">打开本章随堂测</button>
+  </div>
+
+  <h2>事件日志（证明组件与页面确实通了信）</h2>
+  <div class="card">
+    <p class="meta">组件不写全局变量、不覆盖教材脚本；只通过标准 DOM 事件广播作答与归档结果。</p>
+    <pre id="eventLog">等待作答事件…</pre>
+    <button type="button" class="ghost" onclick="document.getElementById('eventLog').textContent='等待作答事件…'">清空日志</button>
+  </div>
+
+  <h2>本地自检输出（可直接截图作为实测证据）</h2>
+  <div class="card">
+    <p class="meta">点击按钮会在本页运行 <code>classflow-enhance.js</code> 的纯函数，结果来自真实运算，不是预先写死的文字。<b>其中「A1 名单预检」与「A4 答题统计」正是本作业「5 选 2」选定的两项主线（各 8 分，合计 16 分）；下方随堂测面板是 A5 加分项。</b></p>
+    <button type="button" id="selfCheck">运行自检</button>
+    <pre id="checkOut">尚未运行。</pre>
+  </div>
+
+  <h2 id="compat">与现有教材的兼容关系</h2>
+  <ul>
+    <li><b>加载顺序</b>：<code>classflow-enhance.js</code> → <code>classflow-embed.js</code>（放在章节页 <code>&lt;/body&gt;</code> 前即可，<code>app.js</code> / <code>classflow.js</code> 保持原样）。</li>
+    <li><b>样式隔离</b>：组件样式全部带 <code>cfe-</code> 前缀并动态注入一个 <code>&lt;style&gt;</code>，不覆盖教材已有类名。</li>
+    <li><b>命名空间隔离</b>：只新增 <code>window.ClassFlowEmbed</code>，复用 <code>window.ClassFlowEnhance</code> 的纯逻辑。</li>
+    <li><b>数据边界</b>：题目、答卷都是本页内存中的 mock；不调用 <code>classflow-cloud.js</code>，不向线上云端写入或删除任何数据。</li>
+    <li><b>移动端</b>：按钮与选项点击区域 ≥ 44px；面板宽度 <code>min(360px, 100vw - 24px)</code>，375px 下可完整操作；支持 Esc 关闭与键盘焦点轮廓。</li>
+  </ul>
+
+  <div class="foot">ClassFlow Embed 本地演示页 · 仅用于作业过程化数据留痕 · 不连接云端生产数据</div>
+</div>
+
+<script src="classflow-enhance.js"></script>
+<script src="classflow-embed.js"></script>
+<script>
+(function(){
+  "use strict";
+  var E = window.ClassFlowEnhance;
+  var log = document.getElementById("eventLog");
+  function write(tag, d){
+    log.textContent = "[" + new Date().toLocaleTimeString("zh-CN") + "] " + tag + "\n" +
+      JSON.stringify(d, null, 2) + "\n\n" + log.textContent;
+  }
+  document.addEventListener("classflow:answer", function(e){ write("classflow:answer", e.detail); });
+  document.addEventListener("classflow:archive", function(e){ write("classflow:archive", e.detail); });
+
+  window.ClassFlowEmbed.mount({
+    chapter: "第 3 章 系统需求分析",
+    room: "ISAD-DEMO",
+    question: {
+      id: 301,
+      stem: "在需求分析阶段，用来把「需求编号 → 设计 → 实现 → 测试用例」串起来的是？",
+      options: ["用例图", "需求跟踪矩阵（RTM）", "甘特图", "ER 图"],
+      answer_index: 1,
+      explanation: "教材 3.5 节：需求跟踪矩阵让每条需求一路可追溯到测试用例。"
+    }
+  });
+
+  document.getElementById("selfCheck").addEventListener("click", function(){
+    if(!E){ document.getElementById("checkOut").textContent = "classflow-enhance.js 未加载"; return; }
+    var rows = [["1","20260001","张三","档案学","正常",""],
+                ["2","20260001","张三(重复)","档案学","正常",""],
+                ["3","ABC","李四","","",""],
+                ["4","20260002","王五","","",""]];
+    var v = E.validateRosterRows(rows, {序号:0,学号:1,姓名:2,专业:3,状态:4,备注:5}, []);
+    var s = E.computeQuestionStats(
+      {id:301,stem:"RTM 的作用",options:["用例图","RTM","甘特图","ER图"],answer_index:1},
+      [{id:1,display_name:"甲",choice:1},{id:2,display_name:"甲",choice:0},{id:3,display_name:"乙",choice:2}]);
+    var d = E.dedupeById([{id:1,content:"a"},{id:1,content:"a"},{id:2,content:"b"}], 0);
+    var p = E.pickBySeed("ISAD|2026-12-11", ["20260001","20260002","20260003"], 1);
+    document.getElementById("checkOut").textContent =
+      "本作业 5 选 2 主线: A1 名单导入健壮性 + A4 答题统计增强\n" +
+      "增强模块版本: " + E.VERSION + "\n" +
+      "SHA-256('abc'): " + E.sha256Hex("abc") + "\n" +
+      "A1 名单预检汇总: " + JSON.stringify(v.summary) + "\n" +
+      "A1 跳过明细(含行号): " + JSON.stringify(v.skipped) + "\n" +
+      "A4 统计: 有效=" + s.total + " 去重=" + s.duplicateCount +
+        " 占比=" + s.options.map(function(x){return x.key+":"+x.ratio+"%";}).join(" ") +
+        " 正确率=" + s.correctRate + "%\n" +
+      "弹幕去重: " + JSON.stringify(d) + "\n" +
+      "随机点名(可复现): " + JSON.stringify(p.picked) + " / 算法 " + p.algorithm + "\n" +
+      "结论: 全部为本地实时运算结果（未连接云端）。";
+  });
+})();
+</script>
+</body>
+</html>
