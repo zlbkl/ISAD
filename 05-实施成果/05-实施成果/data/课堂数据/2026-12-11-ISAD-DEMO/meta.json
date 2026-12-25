@@ -1,0 +1,50 @@
+{
+  "schema": "isad-classflow-archive/v1",
+  "room": "ISAD-DEMO",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T10:45:00+08:00",
+  "source": "ClassFlow 教师端导出（本地 mock / 测试课堂号）",
+  "privacy": "学号保留前2后2位并掩码；姓名替换为不可逆假名 S+8位哈希；映射表不入库",
+  "fields": {
+    "roster": [
+      "序号",
+      "学号(脱敏)",
+      "姓名(假名)",
+      "专业",
+      "状态",
+      "备注"
+    ],
+    "danmaku": [
+      "id",
+      "room",
+      "content",
+      "nickname(假名)",
+      "visible",
+      "created_at"
+    ],
+    "questions": [
+      "id",
+      "stem",
+      "options",
+      "answer_index(仅教师归档)",
+      "published",
+      "created_at"
+    ],
+    "answers": [
+      "id",
+      "question_id",
+      "display_name(假名)",
+      "choice",
+      "created_at"
+    ],
+    "stats": [
+      "题目ID",
+      "题干",
+      "选项",
+      "人数",
+      "占比(%)",
+      "正确率(%)"
+    ]
+  },
+  "note": "answer_index 只存在于教师端归档文件；云端 cf_answers 的学生端列级 REVOKE 保持不变"
+}

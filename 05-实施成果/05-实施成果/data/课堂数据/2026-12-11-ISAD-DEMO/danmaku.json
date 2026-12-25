@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "room": "ISAD-DEMO",
+    "content": "老师，RTM 和用例图的区别是什么？",
+    "nickname": "Sa5792e64",
+    "visible": true,
+    "created_at": "2026-12-11T10:06:00+08:00"
+  },
+  {
+    "id": 2,
+    "room": "ISAD-DEMO",
+    "content": "这题我选 B",
+    "nickname": "Sa7782b28",
+    "visible": true,
+    "created_at": "2026-12-11T10:07:00+08:00"
+  },
+  {
+    "id": 3,
+    "room": "ISAD-DEMO",
+    "content": "教材 3.5 节有说明",
+    "nickname": "S00784bbf",
+    "visible": true,
+    "created_at": "2026-12-11T10:08:00+08:00"
+  }
+]

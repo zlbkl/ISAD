@@ -1,0 +1,32 @@
+[
+  {
+    "seq": 1,
+    "sid_masked": "20******01",
+    "status": "正常",
+    "remark": ""
+  },
+  {
+    "seq": 2,
+    "sid_masked": "20******02",
+    "status": "迟到",
+    "remark": "迟到 5 分钟"
+  },
+  {
+    "seq": 3,
+    "sid_masked": "20******03",
+    "status": "请假",
+    "remark": "已提交请假条"
+  },
+  {
+    "seq": 4,
+    "sid_masked": "20******04",
+    "status": "正常",
+    "remark": ""
+  },
+  {
+    "seq": 5,
+    "sid_masked": "20******05",
+    "status": "正常",
+    "remark": ""
+  }
+]
